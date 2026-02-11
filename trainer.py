@@ -109,10 +109,10 @@ class Trainer:
         # data transforms
         params_train = {
             'batch_size': self.params.train_batchsize, 'shuffle': True,
-            'num_workers': 8, 'drop_last': True}
+            'num_workers': 0, 'drop_last': True}
         params_val = {
             'batch_size': self.params.val_batchsize, 'shuffle': False,
-            'num_workers': 8, 'drop_last': False}
+            'num_workers': 0, 'drop_last': False}
 
         # make datasets
         if self.params.preload_data:

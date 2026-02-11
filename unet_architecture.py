@@ -84,7 +84,7 @@ class OutConv(nn.Module):
 
 
 class UNet(nn.Module):
-    def __init__(self, n_channels, n_classes, min_featuremaps=64, depth=5, bilinear=True):
+    def __init__(self, n_channels, n_classes, min_featuremaps=32, depth=5, bilinear=True):
         super(UNet, self).__init__()
         self.n_channels = n_channels
         self.n_channels = n_classes

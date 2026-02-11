@@ -144,13 +144,12 @@ class Evaluator():
             df.replace([np.inf, -np.inf], np.nan, inplace=True)
 
             # Add mean and std as rows
-            df.loc['mean'] = df.mean()
-            df.loc['std'] = df.std()
+            df.loc['mean'] = df.mean(numeric_only=True)
+            df.loc['std'] = df.std(numeric_only=True)
 
             df.to_excel(
                 writer, sheet_name=metric_names[metric], float_format='%0.2f')
 
-        writer.save()
         writer.close()
 
     def make_data_generator(self):
@@ -204,7 +203,7 @@ class Evaluator():
 
 
 def evaluator_runner(net, params, dataset, device, savepath,
-                     save_images=False, save_probs=False):
+                     save_images=True, save_probs=False):
     """ Runs the evaluator class for every datasplit
 
     Args:

@@ -220,7 +220,6 @@ def summarize_cv(eval_path, modeltype):
             combined = pd.concat([av_df, std_df], keys=['average', 'std'])
             combined.to_excel(
                 writer, sheet_name=metric, float_format='%.3f')
-        writer.save()
         writer.close()
 
 
