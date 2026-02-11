@@ -1,4 +1,6 @@
+fetalSeg/
+runs/
 __pycache__/
 *.pyc
-
-.vscode/
+*.mha
+*.xlsx
